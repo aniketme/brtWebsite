@@ -1,7 +1,16 @@
 # Only publish files used by the static website.
 *
 !/index.html
+!/site.js
+!/robots.txt
+!/sitemap.xml
+!/favicon.svg
 !/background-768.jpg
 !/background-1280.jpg
 !/background-1920.jpg
-!/video.mp4
+!/hero-mobile.webp
+!/hero-480.webp
+!/hero-768.webp
+!/hero-1280.webp
+!/hero-1920.webp
+!/hero-film.mp4

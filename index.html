@@ -1,58 +1,96 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>B. R. Trading Company</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;1,300&display=swap" rel="stylesheet"/>
-<link rel="preload" as="image" href="background-1280.jpg" imagesrcset="background-768.jpg 768w, background-1280.jpg 1280w, background-1920.jpg 1920w" imagesizes="100vw" fetchpriority="high"/>
-<link rel="preload" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'"/>
-<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css"/></noscript>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#211307"/>
+<title>Industrial Dismantling &amp; Scrap Trading | B. R. Trading Company</title>
+<meta name="description" content="B. R. Trading Company in Howrah, West Bengal, provides industrial dismantling, plant decommissioning, asset recovery and ferrous and non-ferrous scrap trading across India."/>
+<link rel="canonical" href="https://www.brtrading.in/"/>
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="B. R. Trading Company"/>
+<meta property="og:locale" content="en_IN"/>
+<meta property="og:url" content="https://www.brtrading.in/"/>
+<meta property="og:title" content="B. R. Trading Company | Industrial Dismantling &amp; Scrap Trading"/>
+<meta property="og:description" content="Industrial dismantling, decommissioning and scrap trading across India. Based in Howrah, West Bengal, since 1981."/>
+<meta property="og:image" content="https://www.brtrading.in/background-1280.jpg"/>
+<meta property="og:image:alt" content="Industrial machinery at a dismantling site"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.brtrading.in/#company",
+      "name": "B. R. Trading Company",
+      "url": "https://www.brtrading.in/",
+      "foundingDate": "1981",
+      "description": "Industrial dismantling, decommissioning, asset recovery and ferrous and non-ferrous scrap trading.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Howrah",
+        "addressRegion": "West Bengal",
+        "addressCountry": "IN"
+      },
+      "areaServed": { "@type": "Country", "name": "India" },
+      "sameAs": ["https://www.linkedin.com/company/brtrading/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.brtrading.in/#website",
+      "name": "B. R. Trading Company",
+      "url": "https://www.brtrading.in/",
+      "inLanguage": "en-IN",
+      "publisher": { "@id": "https://www.brtrading.in/#company" }
+    }
+  ]
+}
+</script>
+<script src="site.js" defer></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --bg:#faf6f0;--bg2:#f2ebe0;--bg3:#e8dece;
   --ink:#1a1208;--ink2:#4a3f2f;--muted:#7a6e5f;
   --rust:#a03d12;--gold:#d4952a;--line:rgba(26,18,8,0.12);
+  --sans:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:Georgia,"Times New Roman",serif;
 }
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
-.serif{font-family:'Instrument Serif',serif}
-.cormorant{font-family:'Cormorant Garamond',serif}
+html{scroll-behavior:smooth;scroll-padding-top:6rem}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
+:focus-visible{outline:2px solid #177b74;outline-offset:4px}
+.skip-link{position:fixed;z-index:110;top:1rem;left:1rem;padding:.7rem 1rem;background:#fff;color:var(--ink);transform:translateY(-200%)}
+.skip-link:focus{transform:none}
 
 /* ── NAV ─────────────────────────────────────────────────────────────
    Sits on top of a tall gradient mask that fades dark-to-transparent.
    The nav itself stays visually "open", but the gradient below it
    guarantees contrast against any video frame.
 ────────────────────────────────────────────────────────────────────── */
-nav{
+.site-nav{
   position:fixed;top:0;left:0;right:0;z-index:100;
   display:flex;justify-content:space-between;align-items:center;
-  padding:1.5rem 3rem;
+  padding:calc(1rem + env(safe-area-inset-top)) max(3rem,env(safe-area-inset-right)) 1rem max(3rem,env(safe-area-inset-left));
   /* Gradient: opaque dark at top, fully clear after ~110px */
   background:linear-gradient(
     to bottom,
-    rgba(10,6,2,0.72) 0%,
-    rgba(10,6,2,0.45) 55%,
-    rgba(10,6,2,0.0) 100%
+    rgba(10,6,2,0.94) 0%,
+    rgba(10,6,2,0.88) 75%,
+    rgba(10,6,2,0.72) 100%
   );
-  /* Extra height so the fade extends well below the nav bar */
-  padding-bottom:3rem;
-  /* Pull content back up so it's visually centred in the bar */
-  margin-bottom:-1.5rem;
 }
-.nav-logo{font-family:'Instrument Serif',serif;font-size:1.3rem;letter-spacing:-0.01em;color:#fff;line-height:1.1;text-shadow:0 1px 8px rgba(0,0,0,0.4)}
-.nav-logo span{display:block;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;font-family:'DM Sans',sans-serif;color:rgba(255,255,255,0.6);font-weight:400;margin-top:2px}
-.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-logo{font-family:var(--display);font-size:1.08rem;color:#fff;line-height:1.2;text-decoration:none}
+.nav-logo span{display:block;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;font-family:var(--sans);color:rgba(255,255,255,0.6);font-weight:400;margin-top:2px}
+.nav-links{display:flex;gap:1.25rem;list-style:none}
 .nav-links a{text-decoration:none;color:rgba(255,255,255,0.85);font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.3s;text-shadow:0 1px 6px rgba(0,0,0,0.5)}
 .nav-links a:hover{color:#fff}
-.nav-cta{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.55);color:#fff;padding:0.55rem 1.5rem;border-radius:2px;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.3s;text-shadow:0 1px 4px rgba(0,0,0,0.3)}
+.nav-cta{background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.55);color:#fff;padding:0.55rem 1.5rem;border-radius:2px;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);font-weight:500;transition:all 0.3s;text-shadow:0 1px 4px rgba(0,0,0,0.3)}
 .nav-cta:hover{background:rgba(255,255,255,0.32);border-color:rgba(255,255,255,0.8)}
 
 /* HERO */
-.hero{position:relative;height:100vh;min-height:600px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.hero{position:relative;min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
 .hero-media{position:absolute;inset:0;z-index:0;background:#211307}
 .hero-media picture,
 .hero-media img,
@@ -64,10 +102,6 @@ nav{
   object-fit:cover;
 }
 .hero-media picture{display:block}
-.hero-media img,
-.hero-media video{
-  filter:brightness(0.9) saturate(1.05);
-}
 .hero-media video{
   opacity:0;
   pointer-events:none;
@@ -86,7 +120,7 @@ nav{
     rgba(20,12,4,0.93) 100%
   );
 }
-.hero-content{position:relative;z-index:2;padding:0 3rem 5rem;max-width:820px}
+.hero-content{position:relative;z-index:2;padding:8rem max(3rem,env(safe-area-inset-right)) 4.5rem max(3rem,env(safe-area-inset-left));max-width:950px}
 .hero-eyebrow{
   display:inline-flex;
   align-items:center;
@@ -95,18 +129,13 @@ nav{
   padding:0.72rem 1.05rem 0.7rem;
   border:1px solid rgba(255,255,255,0.2);
   border-radius:999px;
-  background:linear-gradient(90deg,rgba(7,5,3,0.9),rgba(13,10,7,0.78));
-  box-shadow:0 14px 32px rgba(0,0,0,0.38),inset 0 1px 0 rgba(255,255,255,0.08);
-  -webkit-backdrop-filter:blur(8px);
-  backdrop-filter:blur(8px);
+  background:rgba(12,9,6,0.92);
   font-size:0.68rem;
   letter-spacing:0.18em;
   text-transform:uppercase;
   color:#fff6e8;
   text-shadow:0 1px 8px rgba(0,0,0,0.65);
   margin-bottom:1.2rem;
-  opacity:0;
-  animation:fadeUp 0.7s 0.2s ease forwards;
 }
 .hero-eyebrow::before{
   content:'';
@@ -114,30 +143,27 @@ nav{
   height:9px;
   border-radius:50%;
   background:var(--gold);
-  box-shadow:0 0 14px rgba(212,149,42,0.65);
   flex:0 0 auto;
 }
-.hero-title{font-family:'Instrument Serif',serif;font-size:clamp(2.8rem,6vw,5.6rem);line-height:0.96;letter-spacing:-0.025em;font-weight:400;color:#faf6f0;margin-bottom:1rem;opacity:0;animation:fadeUp 0.8s 0.35s ease forwards}
-.hero-title em{font-style:italic;color:rgba(250,230,180,0.7)}
-.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:clamp(1rem,1.8vw,1.35rem);font-style:italic;font-weight:300;color:rgba(250,246,240,0.65);margin-bottom:1.4rem;opacity:0;animation:fadeUp 0.8s 0.48s ease forwards}
-.hero-desc{font-size:0.9rem;line-height:1.85;color:rgba(250,246,240,0.6);max-width:480px;margin-bottom:2.2rem;font-weight:300;opacity:0;animation:fadeUp 0.8s 0.55s ease forwards}
-.hero-actions{display:flex;gap:1rem;align-items:center;opacity:0;animation:fadeUp 0.8s 0.7s ease forwards}
-.btn-primary{background:#faf6f0;color:var(--ink);padding:0.8rem 2.2rem;border:none;font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all 0.3s;border-radius:2px}
+.hero-title{font-family:var(--display);font-size:4rem;line-height:1.04;font-weight:400;color:#faf6f0;margin-bottom:1rem;max-width:13em}
+.hero-title em{font-style:italic;color:#f2d5a0}
+.hero-desc{font-size:1rem;line-height:1.7;color:#f3ede3;max-width:510px;margin-bottom:1.6rem}
+.hero-actions{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.btn-primary{background:#faf6f0;color:var(--ink);padding:0.8rem 2.2rem;border:none;font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);font-weight:500;transition:all 0.3s;border-radius:2px}
 .btn-primary:hover{background:var(--gold);color:#fff}
-.btn-ghost{color:rgba(250,246,240,0.65);font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:0.5rem;background:none;border:none;transition:color 0.3s}
+.btn-ghost{color:rgba(250,246,240,0.65);font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);display:flex;align-items:center;gap:0.5rem;background:none;border:none;transition:color 0.3s}
 .btn-ghost:hover{color:#faf6f0}
-
-/* TICKER */
-.ticker{background:var(--rust);padding:0.55rem 0;overflow:hidden}
-.ticker-inner{display:flex;gap:0;white-space:nowrap;animation:ticker 30s linear infinite}
-.ticker-item{font-size:0.67rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(250,246,240,0.85);flex-shrink:0;padding:0 2rem}
-.ticker-sep{color:rgba(250,246,240,0.35);padding:0 0.5rem}
+.btn-primary,.btn-ghost,.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
+.hero-film{width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff8;border-radius:4px;background:#130c07;color:#fff;cursor:pointer}
+.hero-film svg,.contact-link svg,.market-refresh svg{width:20px;height:20px}
+.hero-film[aria-pressed="false"] .film-pause,.hero-film[aria-pressed="true"] .film-play{display:none}
+[hidden]{display:none!important}
 
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:0.5px solid var(--line)}
 .stat{padding:2.5rem 2rem;border-right:0.5px solid var(--line);background:var(--bg)}
 .stat:last-child{border-right:none}
-.stat-num{font-family:'Instrument Serif',serif;font-size:clamp(2rem,3.5vw,3.2rem);color:var(--rust);line-height:1;margin-bottom:0.4rem}
+.stat-num{font-family:var(--display);font-size:clamp(2rem,3.5vw,3.2rem);color:var(--rust);line-height:1;margin-bottom:0.4rem}
 .stat-label{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted)}
 
 /* ABOUT */
@@ -145,23 +171,22 @@ nav{
 .about-left{padding:6rem 3rem;border-right:0.5px solid var(--line)}
 .section-tag{font-size:0.67rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--rust);margin-bottom:1.5rem;display:flex;align-items:center;gap:0.7rem}
 .section-tag::before{content:'';display:block;width:20px;height:1px;background:var(--rust)}
-.about-headline{font-family:'Instrument Serif',serif;font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.05;letter-spacing:-0.02em;font-weight:400;margin-bottom:0.6rem;color:var(--ink)}
+.about-headline{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.05;font-weight:400;margin-bottom:0.6rem;color:var(--ink)}
 .about-headline em{font-style:italic;color:var(--muted)}
-/* .about-subline{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;font-weight:300;color:var(--rust);margin-bottom:1.6rem} */
-.about-subline{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-style:italic;font-weight:300;color:var(--gold);margin-bottom:1.6rem}
+.about-subline{font-family:var(--display);font-size:1.15rem;font-style:italic;font-weight:300;color:var(--gold);margin-bottom:1.6rem}
 .about-body{font-size:0.87rem;line-height:1.95;color:var(--ink2);font-weight:300;margin-bottom:0.8rem}
 .about-right{padding:6rem 3rem;background:var(--bg2)}
 .service-item{padding:1.7rem 0;border-bottom:0.5px solid var(--line);display:flex;gap:1rem;align-items:flex-start}
 .service-item:first-child{padding-top:0}
 .service-item:last-child{border-bottom:none;padding-bottom:0}
-.svc-num{font-family:'Instrument Serif',serif;font-size:0.78rem;color:var(--muted);flex-shrink:0;margin-top:0.05rem;min-width:22px}
+.svc-num{font-family:var(--display);font-size:0.78rem;color:var(--muted);flex-shrink:0;margin-top:0.05rem;min-width:22px}
 .svc-name{font-size:0.87rem;color:var(--ink);margin-bottom:0.3rem;font-weight:500}
 .svc-desc{font-size:0.77rem;color:var(--muted);line-height:1.75;font-weight:300}
 
 /* EXPERTISE */
 .expertise{padding:6rem 3rem;background:var(--bg);border-bottom:0.5px solid var(--line)}
 .section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;flex-wrap:wrap;gap:1.5rem}
-.section-title{font-family:'Instrument Serif',serif;font-size:clamp(1.8rem,3vw,2.8rem);letter-spacing:-0.02em;font-weight:400;line-height:1.05}
+.section-title{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:400;line-height:1.05}
 .exp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5px;background:var(--line)}
 .exp-card{background:var(--bg);padding:2.2rem 2rem;transition:background 0.35s;cursor:default}
 .exp-card:hover{background:var(--bg2)}
@@ -172,20 +197,19 @@ nav{
 
 /* RAILWAYS */
 .railways{padding:6rem 3rem;background:var(--bg3);border-bottom:0.5px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
-.railways-title{font-family:'Instrument Serif',serif;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.06;letter-spacing:-0.02em;margin-bottom:1.2rem}
+.railways-title{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.06;margin-bottom:1.2rem}
 .railways-body{font-size:0.87rem;line-height:1.95;color:var(--ink2);font-weight:300}
 .railways-visual{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .rwy-card{background:var(--bg);border:0.5px solid var(--line);padding:1.5rem;border-radius:2px}
-.rwy-card i{font-size:20px;color:var(--rust);margin-bottom:0.7rem;display:block}
 .rwy-card p{font-size:0.78rem;color:var(--ink);font-weight:500;margin-bottom:0.25rem}
 .rwy-card span{font-size:0.71rem;color:var(--muted)}
 
 /* LEGACY */
 .legacy{display:grid;grid-template-columns:1fr 1fr;border-bottom:0.5px solid var(--line)}
 .legacy-left{background:var(--rust);padding:6rem 3rem;position:relative;overflow:hidden}
-.legacy-left::after{content:'1981';position:absolute;bottom:-2rem;right:0rem;font-family:'Instrument Serif',serif;font-size:11rem;color:rgba(255,255,255,0.08);line-height:1;pointer-events:none;letter-spacing:-0.04em}
+.legacy-left::after{content:'1981';position:absolute;bottom:-2rem;right:0rem;font-family:var(--display);font-size:11rem;color:rgba(255,255,255,0.08);line-height:1;pointer-events:none;}
 .legacy-eyebrow{font-size:0.67rem;letter-spacing:0.22em;text-transform:uppercase;color:rgba(250,246,240,0.5);margin-bottom:2rem}
-.legacy-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.35rem,2.2vw,2rem);font-style:italic;font-weight:300;line-height:1.55;color:#faf6f0;margin-bottom:2rem}
+.legacy-quote{font-family:var(--display);font-size:clamp(1.35rem,2.2vw,2rem);font-style:italic;font-weight:300;line-height:1.55;color:#faf6f0;margin-bottom:2rem}
 .legacy-attr{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.4)}
 .legacy-right{padding:6rem 3rem;background:var(--bg2)}
 .trust-label{font-size:0.67rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--rust);margin-bottom:2rem}
@@ -198,7 +222,7 @@ nav{
 
 /* CONTACT */
 .contact{padding:8rem 3rem;text-align:center;background:var(--bg)}
-.contact-title{font-family:'Instrument Serif',serif;font-size:clamp(2.2rem,5vw,4.5rem);letter-spacing:-0.03em;font-weight:400;line-height:0.97;margin-bottom:1.5rem}
+.contact-title{font-family:var(--display);font-size:clamp(2.2rem,5vw,4.5rem);font-weight:400;line-height:0.97;margin-bottom:1.5rem}
 .contact-title em{font-style:italic;color:var(--muted)}
 .contact-sub{font-size:0.88rem;color:var(--muted);margin-bottom:2.5rem;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.85}
 .contact-details{display:flex;justify-content:center;gap:4rem;margin-top:3rem;flex-wrap:wrap}
@@ -210,7 +234,6 @@ nav{
   position:fixed;
   inset:0;
   background:rgba(0,0,0,0.72);
-  backdrop-filter:blur(8px);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -229,6 +252,9 @@ nav{
 .contact-modal-box{
   width:100%;
   max-width:620px;
+  max-height:calc(100vh - 3rem);
+  max-height:calc(100dvh - 3rem);
+  overflow:auto;
   background:var(--bg);
   padding:3rem;
   position:relative;
@@ -263,7 +289,8 @@ nav{
 }
 
 .modal-title{
-  font-size:clamp(2rem,4vw,3.5rem);
+  font-family:var(--display);
+  font-size:2.2rem;
   line-height:0.95;
   margin-bottom:2rem;
   color:var(--ink);
@@ -281,8 +308,8 @@ nav{
   padding:1rem 1.1rem;
   border:1px solid var(--line);
   background:#fff;
-  font-family:'DM Sans',sans-serif;
-  font-size:0.92rem;
+  font-family:var(--sans);
+  font-size:1rem;
   color:var(--ink);
   outline:none;
   transition:border-color 0.3s;
@@ -317,26 +344,56 @@ nav{
 
 /* FOOTER */
 footer{border-top:0.5px solid var(--line);padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;background:var(--bg)}
-.footer-logo{font-family:'Instrument Serif',serif;font-size:1rem;color:var(--muted)}
+.footer-logo{font-family:var(--display);font-size:1rem;color:var(--muted)}
 .footer-copy{font-size:0.68rem;color:var(--muted);letter-spacing:0.04em}
-.footer-links{display:flex;gap:2rem}
-.footer-links a{font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.footer-links,.social-links{display:flex;gap:.4rem 1rem;flex-wrap:wrap;list-style:none}
+.footer-links a,.social-links a,.social-links span{display:inline-flex;align-items:center;min-height:44px;font-size:.82rem;color:var(--ink2);text-decoration:none}
 .footer-links a:hover{color:var(--rust)}
+.social-heading{font-size:.82rem;font-weight:600}
+.social-links span{color:var(--muted);text-decoration:none}
+.social-links a{font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+.nav-toggle{display:none}
 
-/* ANIMS */
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.7s ease,transform 0.7s ease}
-.reveal.visible{opacity:1;transform:none}
+/* MARKET PRICES */
+.market{padding:clamp(2rem,5%,4rem) 3rem;background:#ecf1ed;border-block:1px solid #d4ded6;color:#182721}
+.market-inner{max-width:1260px;margin:auto}
+.market-heading{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem}
+.market-heading h2{font:400 2.25rem/1.1 var(--display)}
+.market-kicker{display:block;margin-bottom:.45rem;color:#306657;font-size:.75rem;font-weight:650;text-transform:uppercase}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:1px;border:1px solid #d4ded6;background:#d4ded6;list-style:none}
+.quote{min-width:0;padding:1.15rem;background:#fff}
+.quote h3{margin-bottom:.35rem;font-size:1rem;font-weight:650}
+.quote-type,.market-note,.quote-time{font-size:.82rem;line-height:1.5;color:#455c51}
+.quote-value{display:block;min-height:1.6em;margin-top:.55rem;font-size:1.3rem;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.quote-time{display:block;min-height:2.6em}
+.quote a,.market-note a{color:#246453;text-underline-offset:.15em}
+.market-note{margin-top:.8rem}
+.market-refresh{flex:0 0 44px;height:44px;display:grid;place-items:center;color:#245748;background:#fff;border:1px solid #a9beb3;border-radius:4px;cursor:pointer}
+.market-refresh:disabled{cursor:wait;opacity:.55}
+.market-embed{width:100%;height:230px;border:0;display:block;margin-top:.55rem;color-scheme:normal}
+.quote-source{display:inline-flex;align-items:center;min-height:44px}
+.market-status:not(:empty){margin-top:.6rem}
+.exp-icon{font-size:.8rem;font-weight:650}
+.rwy-index{display:block;color:var(--rust);margin-bottom:.6rem;font-size:.75rem;font-weight:650}
+.footer-logo{flex-shrink:0}
+footer{gap:1rem;flex-wrap:wrap}
+.rwy-card{min-width:0}
+.contact-modal{padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
 
 /* MOBILE */
-@media(max-width:768px){
-  .hero-media img,
-  .hero-media video{filter:brightness(0.84) saturate(1.04)}
-  nav{padding:1rem 1.2rem 2.5rem}
-  .nav-links,.nav-cta{display:none}
-  .hero-content{padding:0 1.5rem 4rem}
+@media(max-width:860px){
+  .site-nav{padding:calc(.6rem + env(safe-area-inset-top)) max(1.2rem,env(safe-area-inset-right)) .6rem max(1.2rem,env(safe-area-inset-left));gap:.6rem}
+  .nav-cta{display:none}
+  .nav-links{gap:.2rem .8rem;flex-wrap:wrap;justify-content:flex-end}
+  .nav-links a{display:flex;align-items:center;min-height:44px}
+  .nav-enhanced .nav-toggle{display:grid;place-items:center;flex:0 0 44px;height:44px;background:transparent;border:1px solid #fff8;border-radius:4px;color:#fff;cursor:pointer}
+  .nav-enhanced .nav-links{display:none;position:absolute;top:100%;right:max(1.2rem,env(safe-area-inset-right));left:max(1.2rem,env(safe-area-inset-left));background:#211307;padding:.25rem 1rem;border-radius:0 0 4px 4px}
+  .nav-enhanced .nav-toggle[aria-expanded="true"] + .nav-links{display:block}
+  .hero-content{padding:7rem max(1.2rem,env(safe-area-inset-right)) 3rem max(1.2rem,env(safe-area-inset-left))}
+  .hero-title{font-size:2.7rem}
   .hero-eyebrow{font-size:0.6rem;letter-spacing:0.12em;padding:0.64rem 0.78rem;gap:0.55rem}
+  .market{padding-inline:max(1.2rem,env(safe-area-inset-right)) max(1.2rem,env(safe-area-inset-left))}
+  .market-heading h2{font-size:1.8rem}
   .stats{grid-template-columns:1fr 1fr}
   .stat{padding:1.5rem 1.2rem;border-right:none;border-bottom:0.5px solid var(--line)}
   .stat:nth-child(odd){border-right:0.5px solid var(--line)}
@@ -353,9 +410,14 @@ footer{border-top:0.5px solid var(--line);padding:2rem 3rem;display:flex;justify
   .contact{padding:5rem 1.5rem}
   .contact-details{flex-direction:column;gap:1.5rem;align-items:flex-start;text-align:left}
   footer{flex-direction:column;gap:1rem;text-align:center;padding:1.5rem}
-  .footer-links{justify-content:center}
+  .footer-links,.social-links{justify-content:center}
+  .contact-modal-box{padding:2rem 1rem;max-height:calc(100dvh - 2rem)}
 }
-@media(max-width:480px){.exp-grid{grid-template-columns:1fr}}
+@media(max-width:480px){
+  .exp-grid{grid-template-columns:1fr}
+  .hero-title{font-size:2.35rem}
+  .hero-actions .btn-primary{padding-inline:1rem}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:0.01ms!important}
@@ -365,92 +427,77 @@ footer{border-top:0.5px solid var(--line);padding:2rem 3rem;display:flex;justify
 <body>
 
 <!-- NAV -->
-<nav>
-  <div class="nav-logo">
+<a class="skip-link" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+  <a class="nav-logo" href="#main">
     B. R. TRADING COMPANY <sup>®</sup>
     <span>Partnership Firm · Est. 1981</span>
-  </div>
-  <ul class="nav-links">
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Toggle navigation">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <ul class="nav-links" id="mainNav">
     <li><a href="#story">About</a></li>
     <li><a href="#expertise">Expertise</a></li>
     <li><a href="#railways">Railways</a></li>
+    <li><a href="#metal-prices">Metal Prices</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire</button>
+  <a class="nav-cta" href="#contact">Enquire</a>
 </nav>
 
 <!-- HERO -->
+<main id="main">
 <section class="hero">
   <div class="hero-media" id="heroMedia">
     <picture>
-      <source media="(max-width: 640px)" srcset="background-768.jpg"/>
-      <source media="(max-width: 1200px)" srcset="background-1280.jpg"/>
+      <source media="(max-width: 520px) and (orientation: portrait)" type="image/webp" srcset="hero-mobile.webp"/>
+      <source type="image/webp" srcset="hero-480.webp 480w, hero-768.webp 768w, hero-1280.webp 1280w, hero-1920.webp 1920w" sizes="100vw"/>
       <img
-        src="background-1920.jpg"
+        src="background-768.jpg"
         srcset="background-768.jpg 768w, background-1280.jpg 1280w, background-1920.jpg 1920w"
         sizes="100vw"
         width="1920"
         height="1072"
         alt="Industrial dismantling site"
         fetchpriority="high"
-        decoding="async"/>
+        />
     </picture>
   </div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <p class="hero-eyebrow">Est. 1981 · Howrah, West Bengal</p>
-    <h1 class="hero-title serif">We dismantle<br/><em>the old</em> to fuel<br/>the new.</h1>
-    <p class="hero-tagline cormorant">Built on steel, driven by integrity.</p>
-    <p class="hero-desc">Four decades of trusted expertise in ferrous & non-ferrous trading, industrial dismantling, and asset recovery across India.</p>
+    <h1 class="hero-title">Industrial dismantling &amp; <em>scrap trading</em></h1>
+    <p class="hero-desc">B. R. Trading Company decommissions industrial plants, recovers assets and trades ferrous and non-ferrous materials across India.</p>
     <div class="hero-actions">
-      <button class="btn-primary" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">Our Services</button>
-      <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us →</button>
+      <a class="btn-primary" href="#expertise">Our Services</a>
+      <a class="btn-ghost" href="#contact">Contact Us</a>
+      <button class="hero-film" id="heroFilm" type="button" hidden aria-label="Play site footage" aria-pressed="false" title="Play site footage">
+        <svg class="film-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>
+        <svg class="film-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      </button>
     </div>
   </div>
 </section>
 
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-inner">
-    <span class="ticker-item">Industrial Dismantling<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Ferrous Materials<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Power Plant Decommissioning<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Non-Ferrous Metals<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Indian Railways Scrap<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Steel Rolling Mills<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Fertilizer Plants<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Plant & Machinery<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Textile Units<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Industrial Dismantling<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Ferrous Materials<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Power Plant Decommissioning<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Non-Ferrous Metals<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Indian Railways Scrap<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Steel Rolling Mills<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Fertilizer Plants<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Plant & Machinery<span class="ticker-sep">◆</span></span>
-    <span class="ticker-item">Textile Units<span class="ticker-sep">◆</span></span>
-  </div>
-</div>
-
 <!-- STATS -->
 <div class="stats">
-  <div class="stat reveal"><div class="stat-num serif">40<span style="font-size:0.5em">+</span></div><div class="stat-label">Years in Operation</div></div>
-  <div class="stat reveal" style="transition-delay:0.1s"><div class="stat-num serif">PAN</div><div class="stat-label">India Presence</div></div>
-  <div class="stat reveal" style="transition-delay:0.2s"><div class="stat-num serif">500<span style="font-size:0.5em">+</span></div><div class="stat-label">Projects Completed</div></div>
-  <div class="stat reveal" style="transition-delay:0.3s"><div class="stat-num serif">100<span style="font-size:0.5em">%</span></div><div class="stat-label">Trusted Execution</div></div>
+  <div class="stat"><div class="stat-num serif">40<span style="font-size:0.5em">+</span></div><div class="stat-label">Years in Operation</div></div>
+  <div class="stat"><div class="stat-num serif">PAN</div><div class="stat-label">India Presence</div></div>
+  <div class="stat"><div class="stat-num serif">500<span style="font-size:0.5em">+</span></div><div class="stat-label">Projects Completed</div></div>
+  <div class="stat"><div class="stat-num serif">100<span style="font-size:0.5em">%</span></div><div class="stat-label">Trusted Execution</div></div>
 </div>
 
 <!-- OUR STORY -->
 <section class="about" id="story">
-  <div class="about-left reveal">
+  <div class="about-left">
     <p class="section-tag">Our Story</p>
     <h2 class="about-headline serif">Four decades of<br/>strength in <em>steel and iron.</em></h2>
     <p class="about-subline">Built on steel, driven by integrity.</p>
     <p class="about-body">Founded in 1981 and headquartered in Howrah, West Bengal, B. R. Trading Company is a partnership firm with deep roots in India's industrial landscape. We specialize in the dismantling and decommissioning of large industrial facilities — and the systematic trading of materials recovered through this process.</p>
     <p class="about-body">Four decades of trusted expertise in ferrous & non-ferrous trading, industrial dismantling, and asset recovery across India have earned us mandates from High Courts, DRTs, Banks, Steel Authority of India, Fertilizer Corporation of India, and National Fertilizer Ltd.</p>
   </div>
-  <div class="about-right reveal">
+  <div class="about-right">
     <div class="service-item">
       <span class="svc-num">01</span>
       <div><p class="svc-name">Industrial Dismantling</p><p class="svc-desc">Safe, structured dismantling of power plants, steel mills, fertilizer plants, textile units, and industrial furnaces.</p></div>
@@ -472,40 +519,40 @@ footer{border-top:0.5px solid var(--line);padding:2rem 3rem;display:flex;justify
 
 <!-- EXPERTISE -->
 <section class="expertise" id="expertise">
-  <div class="section-header reveal">
+  <div class="section-header">
     <div>
       <p class="section-tag">What We Handle</p>
       <h2 class="section-title serif">Industrial strength,<br/><em>precisely executed.</em></h2>
     </div>
   </div>
   <div class="exp-grid">
-    <div class="exp-card reveal">
-      <div class="exp-icon"><i class="ti ti-building-factory-2" aria-hidden="true"></i></div>
+    <div class="exp-card">
+      <div class="exp-icon" aria-hidden="true">01</div>
       <p class="exp-name">Power Plant Dismantling</p>
       <p class="exp-desc">Comprehensive dismantling of thermal, hydro, and industrial power generation facilities with expert site management.</p>
     </div>
-    <div class="exp-card reveal" style="transition-delay:0.05s">
-      <div class="exp-icon"><i class="ti ti-tools" aria-hidden="true"></i></div>
+    <div class="exp-card">
+      <div class="exp-icon" aria-hidden="true">02</div>
       <p class="exp-name">Steel Rolling Mills</p>
       <p class="exp-desc">Systematic decommissioning and recovery of heavy rolling equipment, structural steel, and mechanical components.</p>
     </div>
-    <div class="exp-card reveal" style="transition-delay:0.1s">
-      <div class="exp-icon"><i class="ti ti-flask" aria-hidden="true"></i></div>
+    <div class="exp-card">
+      <div class="exp-icon" aria-hidden="true">03</div>
       <p class="exp-name">Fertilizer Plants</p>
       <p class="exp-desc">Safe dismantling of fertilizer production facilities, including pressure vessels, reactors, and piping systems.</p>
     </div>
-    <div class="exp-card reveal" style="transition-delay:0.15s">
-      <div class="exp-icon"><i class="ti ti-needle-thread" aria-hidden="true"></i></div>
+    <div class="exp-card">
+      <div class="exp-icon" aria-hidden="true">04</div>
       <p class="exp-name">Textile Units</p>
       <p class="exp-desc">Efficient dismantling of textile manufacturing units — looms, machinery, structures, and supporting infrastructure.</p>
     </div>
-    <div class="exp-card reveal" style="transition-delay:0.2s">
-      <div class="exp-icon"><i class="ti ti-circuit-resistor" aria-hidden="true"></i></div>
+    <div class="exp-card">
+      <div class="exp-icon" aria-hidden="true">05</div>
       <p class="exp-name">Furnaces & Foundries</p>
       <p class="exp-desc">Specialist handling of high-temperature industrial furnaces, blast furnaces, and foundry equipment dismantling.</p>
     </div>
-    <div class="exp-card reveal" style="transition-delay:0.25s">
-      <div class="exp-icon"><i class="ti ti-recycle" aria-hidden="true"></i></div>
+    <div class="exp-card">
+      <div class="exp-icon" aria-hidden="true">06</div>
       <p class="exp-name">Scrap Material Trading</p>
       <p class="exp-desc">Trading of recovered ferrous, non-ferrous, plant & machinery, and general materials from all dismantled facilities.</p>
     </div>
@@ -514,27 +561,27 @@ footer{border-top:0.5px solid var(--line);padding:2rem 3rem;display:flex;justify
 
 <!-- RAILWAYS -->
 <section class="railways" id="railways">
-  <div class="railways-text reveal">
+  <div>
     <p class="section-tag">Indian Railways</p>
     <h2 class="railways-title serif">A trusted partner<br/>of <em>Indian Railways.</em></h2>
     <p class="railways-body">We are actively involved in the scrap disposal programs of Indian Railways — one of the country's largest asset recovery operations. Our team handles the systematic collection, dismantling, and trading of decommissioned railway infrastructure, rolling stock, and associated materials with the efficiency and integrity that India's national carrier demands.</p>
   </div>
-  <div class="railways-visual reveal" style="transition-delay:0.15s">
-    <div class="rwy-card"><i class="ti ti-train" aria-hidden="true"></i><p>Rolling Stock</p><span>Wagons, coaches & locomotives</span></div>
-    <div class="rwy-card"><i class="ti ti-arrow-zigzag" aria-hidden="true"></i><p>Track & Rail</p><span>Decommissioned rail lines & fixtures</span></div>
-    <div class="rwy-card"><i class="ti ti-settings-2" aria-hidden="true"></i><p>Mechanical Parts</p><span>Engine parts, bogies & hardware</span></div>
-    <div class="rwy-card"><i class="ti ti-building-bridge" aria-hidden="true"></i><p>Structural Steel</p><span>Bridges, sheds & station structures</span></div>
+  <div class="railways-visual">
+    <div class="rwy-card"><span class="rwy-index" aria-hidden="true">01</span><p>Rolling Stock</p><span>Wagons, coaches & locomotives</span></div>
+    <div class="rwy-card"><span class="rwy-index" aria-hidden="true">02</span><p>Track & Rail</p><span>Decommissioned rail lines & fixtures</span></div>
+    <div class="rwy-card"><span class="rwy-index" aria-hidden="true">03</span><p>Mechanical Parts</p><span>Engine parts, bogies & hardware</span></div>
+    <div class="rwy-card"><span class="rwy-index" aria-hidden="true">04</span><p>Structural Steel</p><span>Bridges, sheds & station structures</span></div>
   </div>
 </section>
 
 <!-- LEGACY -->
 <section class="legacy">
-  <div class="legacy-left reveal">
+  <div class="legacy-left">
     <p class="legacy-eyebrow">Our Philosophy</p>
     <p class="legacy-quote cormorant">"In every piece of steel, we see potential. In every transaction, we build trust that outlasts the metal itself."</p>
     <p class="legacy-attr">— B. R. Trading Company, since 1981</p>
   </div>
-  <div class="legacy-right reveal">
+  <div class="legacy-right">
     <p class="trust-label">Mandated By</p>
     <ul class="trust-list">
       <li><div class="li-mark"></div><p class="li-txt"><strong>Steel Authority of India (SAIL)</strong> — Preferred partner for surplus and scrap material recovery across SAIL facilities nationwide.</p></li>
@@ -547,6 +594,57 @@ footer{border-top:0.5px solid var(--line);padding:2rem 3rem;display:flex;justify
   </div>
 </section>
 
+<section class="market" id="metal-prices" aria-labelledby="marketTitle">
+  <div class="market-inner">
+    <div class="market-heading">
+      <div>
+        <span class="market-kicker">Market watch &middot; INR</span>
+        <h2 id="marketTitle">Metal spot prices</h2>
+      </div>
+      <button class="market-refresh" id="marketRefresh" type="button" hidden aria-label="Refresh prices" title="Refresh prices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 11.6-1.6L20 12M4 12l2.4 5.6A7 7 0 0 0 18 16"/></svg>
+      </button>
+    </div>
+    <ul class="market-grid">
+      <li class="quote">
+        <h3>Copper</h3>
+        <p class="quote-type">Spot &middot; INR per lb</p>
+        <iframe class="market-embed" data-metal="CU" title="Copper spot price in Indian rupees" width="230" height="230" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe>
+        <a class="quote-source" href="https://metal-sentinel.com/widget/CU?currency=INR&amp;theme=light" target="_blank" rel="noopener noreferrer">View copper quote</a>
+      </li>
+      <li class="quote">
+        <h3>Aluminium</h3>
+        <p class="quote-type">Spot &middot; INR per lb</p>
+        <iframe class="market-embed" data-metal="AL" title="Aluminium spot price in Indian rupees" width="230" height="230" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" hidden></iframe>
+        <a class="quote-source" href="https://metal-sentinel.com/widget/AL?currency=INR&amp;theme=light" target="_blank" rel="noopener noreferrer">View aluminium quote</a>
+      </li>
+      <li class="quote" data-quote="XAU" data-grams="10">
+        <h3>Gold</h3>
+        <p class="quote-type">Spot &middot; INR per 10 g</p>
+        <strong class="quote-value">&mdash;</strong>
+        <span class="quote-time"></span>
+        <a class="quote-source" href="https://api.gold-api.com/price/XAU/INR" target="_blank" rel="noopener noreferrer">View source quote</a>
+      </li>
+      <li class="quote" data-quote="XAG" data-grams="1000">
+        <h3>Silver</h3>
+        <p class="quote-type">Spot &middot; INR per kg</p>
+        <strong class="quote-value">&mdash;</strong>
+        <span class="quote-time"></span>
+        <a class="quote-source" href="https://api.gold-api.com/price/XAG/INR" target="_blank" rel="noopener noreferrer">View source quote</a>
+      </li>
+      <li class="quote">
+        <h3>LME Copper</h3>
+        <p class="quote-type">London Metal Exchange benchmark</p>
+        <strong class="quote-value">&mdash;</strong>
+        <p class="quote-time">Licensed feed required for an INR quote here.</p>
+        <a class="quote-source" href="https://www.lme.com/en/Metals/Non-ferrous/LME-Copper" target="_blank" rel="noopener noreferrer">View official LME Copper</a>
+      </li>
+    </ul>
+    <p class="market-note market-status" id="marketStatus" role="status"></p>
+    <p class="market-note">Indicative prices only, not scrap purchase or sale offers. Sources: <a href="https://metal-sentinel.com/">Metal Sentinel</a> and <a href="https://gold-api.com/">Gold API</a>.</p>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <p class="section-tag" style="justify-content:center;margin-bottom:1.5rem">Get In Touch</p>
@@ -555,7 +653,7 @@ footer{border-top:0.5px solid var(--line);padding:2rem 3rem;display:flex;justify
   <button 
     class="btn-primary"
     style="font-size:0.78rem;padding:0.9rem 2.8rem;background:var(--rust);color:#fff"
-    onclick="openContactModal()">
+    id="openContact" type="button" aria-haspopup="dialog">
     CONTACT OUR TEAM
   </button>
   <div class="contact-details">
@@ -564,60 +662,45 @@ footer{border-top:0.5px solid var(--line);padding:2rem 3rem;display:flex;justify
     <div class="cd-item"><p class="cd-label">Specialisation</p><p class="cd-val">Dismantling & Scrap Trading</p></div>
   </div>
 </section>
+</main>
 
 <!-- CONTACT MODAL -->
-<div class="contact-modal" id="contactModal">
+<div class="contact-modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" hidden>
   <div class="contact-modal-box">
 
-    <button class="modal-close" onclick="closeContactModal()">
+    <button class="modal-close" type="button" aria-label="Close enquiry form">
       ×
     </button>
 
     <p class="modal-tag">GET IN TOUCH</p>
 
-    <h2 class="modal-title serif">
+    <h2 class="modal-title serif" id="contactTitle">
       Tell us about<br/>your project.
     </h2>
 
     <form class="contact-form" id="contactForm">
-      <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" style=" position:absolute; left:-9999px; opacity:0; pointer-events:none;">
+      <input type="text" id="website" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;pointer-events:none">
 
-      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="text" name="name" aria-label="Your name" placeholder="Your Name" autocomplete="name" minlength="2" required>
 
-      <input type="text" id="company" placeholder="Company Name">
+      <input type="text" name="company" aria-label="Company name" placeholder="Company Name" autocomplete="organization">
 
-      <input type="tel" id="phone" placeholder="Phone Number" required>
+      <input type="tel" name="phone" aria-label="Phone number" placeholder="Phone Number" autocomplete="tel" minlength="10" required>
 
-      <input type="email" id="email" placeholder="Email Address" required>
+      <input type="email" name="email" aria-label="Email address" placeholder="Email Address" autocomplete="email" required>
 
-      <textarea id="message" placeholder="Describe your enquiry..." required></textarea>
+      <textarea name="message" aria-label="Describe your enquiry" placeholder="Describe your enquiry..." minlength="10" required></textarea>
 
       <button type="submit" class="modal-submit">
         Submit Enquiry
       </button>
+      <p id="formStatus" role="status"></p>
 
     </form>
 
   </div>
 </div>
 
-<script>
-function openContactModal(){
-  document.getElementById('contactModal').classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeContactModal(){
-  document.getElementById('contactModal').classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-document.getElementById('contactModal').addEventListener('click', function(e){
-  if(e.target === this){
-    closeContactModal();
-  }
-});
-</script>
 <footer>
   <div class="footer-logo">B. R. TRADING COMPANY <sup>®</sup></div>
   <p class="footer-copy">© 2026 B. R. TRADING COMPANY <sup>®</sup>. All rights reserved.</p>
@@ -625,202 +708,19 @@ document.getElementById('contactModal').addEventListener('click', function(e){
     <a href="#story">ABOUT</a>
     <a href="#expertise">Expertise</a>
     <a href="#railways">Railways</a>
+    <a href="#metal-prices">Metal Prices</a>
     <a href="#contact">Contact</a>
+  </div>
+  <div>
+    <p class="social-heading">Follow B. R. Trading</p>
+    <ul class="social-links">
+      <li><a href="https://www.linkedin.com/company/brtrading/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><span title="Profile not yet available">Facebook</span></li>
+      <li><span title="Profile not yet available">Instagram</span></li>
+      <li><span title="Profile not yet available">X</span></li>
+    </ul>
   </div>
 </footer>
 
-<script>
-const heroMedia = document.getElementById('heroMedia');
-function scheduleIdle(task){
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(task, { timeout: 1800 });
-  } else {
-    window.setTimeout(task, 900);
-  }
-}
-function shouldLoadHeroVideo(){
-  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  const slowConnection = connection && (/2g/.test(connection.effectiveType || '') || connection.saveData);
-  return heroMedia &&
-    window.matchMedia('(min-width: 769px)').matches &&
-    !window.matchMedia('(prefers-reduced-motion: reduce)').matches &&
-    !slowConnection;
-}
-function loadHeroVideo(){
-  const video = document.createElement('video');
-  video.muted = true;
-  video.loop = true;
-  video.playsInline = true;
-  video.preload = 'metadata';
-  video.poster = 'background-1280.jpg';
-
-  const source = document.createElement('source');
-  source.src = 'video.mp4';
-  source.type = 'video/mp4';
-  video.appendChild(source);
-
-  video.addEventListener('canplay', () => {
-    video.classList.add('is-ready');
-    video.play().catch(() => video.remove());
-  }, { once: true });
-  video.addEventListener('error', () => video.remove(), { once: true });
-  heroMedia.appendChild(video);
-  video.load();
-}
-if (shouldLoadHeroVideo()) {
-  window.addEventListener('load', () => scheduleIdle(loadHeroVideo), { once: true });
-}
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-</script>
-
-<!-- Google Form Script -->
-<script>
-
-const scriptURL = "https://script.google.com/macros/s/AKfycbw2SCvpLKc1_jXSIyrPtT1_NA5fYqkp3uWjasIEJLUceE6Klu8nKAJSG9WioFZv5YqJew/exec";
-
-document
-.getElementById("contactForm")
-.addEventListener("submit", async function(e){
-
-  e.preventDefault();
-
-  // Honeypot spam protection
-  if(document.getElementById("website").value !== ""){
-    return;
-  }
-
-  // Rate limiting
-  const lastSubmit = localStorage.getItem("lastSubmit");
-
-  if(lastSubmit && Date.now() - lastSubmit < 60000){
-
-    alert("Please wait 1 minute before submitting again.");
-    return;
-
-  }
-
-  // Form values
-  const name = document.getElementById("name").value.trim();
-  const company = document.getElementById("company").value.trim();
-  const phone = document.getElementById("phone").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const message = document.getElementById("message").value.trim();
-
-  // Basic validation
-  if(name.length < 2){
-    alert("Please enter valid name.");
-    return;
-  }
-
-  if(phone.length < 10){
-    alert("Please enter valid phone number.");
-    return;
-  }
-
-  if(message.length < 10){
-    alert("Please enter more details.");
-    return;
-  }
-
-  const submitBtn = document.querySelector(".modal-submit");
-
-  submitBtn.innerText = "Submitting...";
-  submitBtn.disabled = true;
-
-  const data = {
-    name,
-    company,
-    phone,
-    email,
-    message
-  };
-
-  // try {
-
-  // const formData = new FormData();
-
-  // formData.append("name", name);
-  // formData.append("company", company);
-  // formData.append("phone", phone);
-  // formData.append("email", email);
-  // formData.append("message", message);
-
-  // const response = await fetch(scriptURL, {
-  //   method: "POST",
-  //   body: formData
-  // });
-
-  // if(response.ok){
-
-  //   localStorage.setItem("lastSubmit", Date.now());
-
-  //   alert("Enquiry submitted successfully!");
-
-  //   document.getElementById("contactForm").reset();
-
-  //   closeContactModal();
-
-  // } else {
-
-  //   alert("Submission failed.");
-
-  // }
-
-  // } catch(error){
-
-  //   console.error(error);
-
-  //   alert("Error submitting form.");
-
-  // }
-  try {
-
-    const formData = new FormData();
-
-    formData.append("name", name);
-    formData.append("company", company);
-    formData.append("phone", phone);
-    formData.append("email", email);
-    formData.append("message", message);
-
-    const response = await fetch(scriptURL, {
-      method: "POST",
-      body: formData
-    });
-
-    const result = await response.json();
-
-    if(result.result === "success") {
-
-      localStorage.setItem("lastSubmit", Date.now());
-
-      alert("Enquiry submitted successfully!");
-
-      document.getElementById("contactForm").reset();
-
-      closeContactModal();
-
-    } else {
-
-      alert(result.message || "Submission failed.");
-
-    }
-
-  } catch(error) {
-
-    console.error(error);
-
-    alert("Error submitting form.");
-
-  }
-
-  submitBtn.innerText = "Submit Enquiry";
-  submitBtn.disabled = false;
-
-});
-</script>
 </body>
 </html>
