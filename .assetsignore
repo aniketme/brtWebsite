@@ -1,0 +1,7 @@
+# Only publish files used by the static website.
+*
+!/index.html
+!/background-768.jpg
+!/background-1280.jpg
+!/background-1920.jpg
+!/video.mp4
