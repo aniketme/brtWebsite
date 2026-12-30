@@ -16,6 +16,11 @@
       navToggle.focus();
     }
   });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      nav.classList.toggle('nav-scrolled', !entry.isIntersecting);
+    }, { rootMargin: '-90px 0px 0px' }).observe(document.querySelector('.hero'));
+  }
 
   const filmToggle = document.getElementById('heroFilm');
   let film;
@@ -137,7 +142,6 @@
   const refresh = document.getElementById('marketRefresh');
   const marketStatus = document.getElementById('marketStatus');
   const tiles = [...market.querySelectorAll('[data-quote]')];
-  const frames = [...market.querySelectorAll('[data-metal]')];
   const rupees = new Intl.NumberFormat('en-IN', {
     style: 'currency', currency: 'INR', maximumFractionDigits: 2,
   });
@@ -145,6 +149,7 @@
     timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit',
   });
   const GRAMS_PER_TROY_OUNCE = 31.1034768;
+  const KG_PER_POUND = 0.45359237;
   const POLL_INTERVAL = 120000;
   let visible = false;
   let lastLoad = 0;
@@ -167,7 +172,10 @@
       if (quote.symbol !== symbol || quote.currency !== 'INR' ||
           !Number.isFinite(quote.price) || quote.price <= 0 ||
           !Number.isFinite(timestamp) || timestamp > Date.now() + 300000) throw new Error();
-      value.textContent = rupees.format(quote.price * Number(tile.dataset.grams) / GRAMS_PER_TROY_OUNCE);
+      const price = symbol === 'HG'
+        ? quote.price / KG_PER_POUND
+        : quote.price * (tile.dataset.unit === '10g' ? 10 : 1000) / GRAMS_PER_TROY_OUNCE;
+      value.textContent = rupees.format(price);
       const prefix = Date.now() - timestamp > 15 * 60000 ? 'Last quote: ' : 'As of ';
       quoteTime.dataset.asOf = indiaTime.format(timestamp) + ' IST';
       quoteTime.textContent = prefix + quoteTime.dataset.asOf;
@@ -182,17 +190,12 @@
     }
   }
 
-  async function loadMarket(reloadFrames = false) {
+  async function loadMarket() {
     if (pending || document.hidden) return;
     pending = true;
     lastLoad = Date.now();
     refresh.disabled = true;
     marketStatus.textContent = 'Refreshing market quotes...';
-    for (const frame of frames) {
-      if (!frame.hasAttribute('src') || reloadFrames) {
-        frame.src = 'https://metal-sentinel.com/widget/' + frame.dataset.metal + '?currency=INR&theme=light';
-      }
-    }
     const result = await Promise.all(tiles.map(loadQuote));
     marketStatus.textContent = result.every(Boolean) ? '' : 'Some quotes could not be refreshed.';
     refresh.disabled = false;
@@ -202,12 +205,11 @@
   function syncMarket() {
     window.clearInterval(timer);
     if (!visible || document.hidden) return;
-    if (Date.now() - lastLoad >= POLL_INTERVAL) loadMarket(Boolean(lastLoad));
-    timer = window.setInterval(() => loadMarket(true), POLL_INTERVAL);
+    if (Date.now() - lastLoad >= POLL_INTERVAL) loadMarket();
+    timer = window.setInterval(loadMarket, POLL_INTERVAL);
   }
   refresh.hidden = false;
-  frames.forEach(frame => { frame.hidden = false; });
-  refresh.addEventListener('click', () => loadMarket(true));
+  refresh.addEventListener('click', loadMarket);
   document.addEventListener('visibilitychange', syncMarket);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
