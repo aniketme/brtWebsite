@@ -22,49 +22,88 @@
     }, { rootMargin: '-90px 0px 0px' }).observe(document.querySelector('.hero'));
   }
 
-  const filmToggle = document.getElementById('heroFilm');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector('.hero');
+  const heroMedia = document.getElementById('heroMedia');
+  const heroImage = heroMedia.querySelector('img');
   let film;
-  function updateFilm(playing) {
-    const label = playing ? 'Pause site footage' : 'Play site footage';
-    filmToggle.setAttribute('aria-pressed', String(playing));
-    filmToggle.setAttribute('aria-label', label);
-    filmToggle.title = label;
-  }
-  filmToggle.hidden = false;
-  filmToggle.addEventListener('click', () => {
+  let filmUnavailable = false;
+  let filmAllowedToLoad = false;
+  let heroInView = !('IntersectionObserver' in window);
+
+  function syncFilm() {
+    if (!filmAllowedToLoad || filmUnavailable) return;
+    const connection = navigator.connection;
+    if (!heroInView || document.hidden || motion.matches ||
+        (connection && (connection.saveData || /2g/.test(connection.effectiveType || '')))) {
+      if (film) film.pause();
+      return;
+    }
     if (!film) {
       film = document.createElement('video');
-      film.muted = true;
+      film.defaultMuted = film.muted = true;
       film.playsInline = true;
       film.setAttribute('playsinline', '');
       film.setAttribute('aria-hidden', 'true');
-      film.loop = true;
-      film.addEventListener('playing', () => {
-        film.classList.add('is-ready');
-        updateFilm(true);
-      });
-      film.addEventListener('pause', () => updateFilm(false));
+      film.preload = 'none';
+      film.addEventListener('playing', () => film.classList.add('is-ready'));
       film.addEventListener('error', () => {
-        film.classList.remove('is-ready');
-        updateFilm(false);
-        filmToggle.title = 'Site footage unavailable';
+        filmUnavailable = true;
+        film.remove();
       });
-      film.src = 'hero-film.mp4';
-      document.getElementById('heroMedia').appendChild(film);
+      film.src = 'hero-autoplay.mp4';
+      heroMedia.appendChild(film);
     }
-    if (!film.paused) {
-      film.pause();
-      return;
-    }
-    film.play().catch(() => updateFilm(false));
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && film) film.pause();
+    if (film.paused && !film.ended) film.play().catch(error => {
+      if (error.name !== 'AbortError') {
+        filmUnavailable = true;
+        film.remove();
+      }
+    });
+  }
+
+  function queueFilm() {
+    const enable = () => {
+      filmAllowedToLoad = true;
+      syncFilm();
+    };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(enable, { timeout: 1500 });
+    else window.setTimeout(enable, 200);
+  }
+  if (heroImage.complete) queueFilm();
+  else {
+    heroImage.addEventListener('load', queueFilm, { once: true });
+    heroImage.addEventListener('error', queueFilm, { once: true });
+  }
+  document.addEventListener('visibilitychange', syncFilm);
+  if (motion.addEventListener) motion.addEventListener('change', syncFilm);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      heroInView = entry.intersectionRatio >= 0.15;
+      syncFilm();
+    }, { threshold: 0.15 }).observe(hero);
+  }
+
+  const strip = document.querySelector('.service-strip');
+  const track = document.getElementById('serviceTrack');
+  const stripToggle = strip.querySelector('.strip-toggle');
+  const stripCopy = track.firstElementChild.cloneNode(true);
+  stripCopy.className = 'strip-copy';
+  stripCopy.setAttribute('aria-hidden', 'true');
+  track.appendChild(stripCopy);
+  strip.classList.add('strip-enhanced');
+  stripToggle.hidden = false;
+  stripToggle.addEventListener('click', () => {
+    const paused = strip.classList.toggle('strip-paused');
+    stripToggle.setAttribute('aria-pressed', String(paused));
+    stripToggle.title = paused ? 'Resume service strip' : 'Pause service strip';
   });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && film) film.pause();
-    }).observe(document.querySelector('.hero'));
+      strip.classList.toggle('strip-in-view', entry.isIntersecting);
+    }).observe(strip);
+  } else {
+    strip.classList.add('strip-in-view');
   }
 
   const modal = document.getElementById('contactModal');
@@ -137,86 +176,4 @@
       submit.disabled = false;
     }
   });
-
-  const market = document.getElementById('metal-prices');
-  const refresh = document.getElementById('marketRefresh');
-  const marketStatus = document.getElementById('marketStatus');
-  const tiles = [...market.querySelectorAll('[data-quote]')];
-  const rupees = new Intl.NumberFormat('en-IN', {
-    style: 'currency', currency: 'INR', maximumFractionDigits: 2,
-  });
-  const indiaTime = new Intl.DateTimeFormat('en-IN', {
-    timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit',
-  });
-  const GRAMS_PER_TROY_OUNCE = 31.1034768;
-  const KG_PER_POUND = 0.45359237;
-  const POLL_INTERVAL = 120000;
-  let visible = false;
-  let lastLoad = 0;
-  let pending = false;
-  let timer;
-
-  async function loadQuote(tile) {
-    const symbol = tile.dataset.quote;
-    const value = tile.querySelector('.quote-value');
-    const quoteTime = tile.querySelector('.quote-time');
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 8000);
-    try {
-      const response = await fetch('https://api.gold-api.com/price/' + symbol + '/INR', {
-        signal: controller.signal, credentials: 'omit',
-      });
-      if (!response.ok) throw new Error();
-      const quote = await response.json();
-      const timestamp = Date.parse(quote.updatedAt);
-      if (quote.symbol !== symbol || quote.currency !== 'INR' ||
-          !Number.isFinite(quote.price) || quote.price <= 0 ||
-          !Number.isFinite(timestamp) || timestamp > Date.now() + 300000) throw new Error();
-      const price = symbol === 'HG'
-        ? quote.price / KG_PER_POUND
-        : quote.price * (tile.dataset.unit === '10g' ? 10 : 1000) / GRAMS_PER_TROY_OUNCE;
-      value.textContent = rupees.format(price);
-      const prefix = Date.now() - timestamp > 15 * 60000 ? 'Last quote: ' : 'As of ';
-      quoteTime.dataset.asOf = indiaTime.format(timestamp) + ' IST';
-      quoteTime.textContent = prefix + quoteTime.dataset.asOf;
-      return true;
-    } catch {
-      quoteTime.textContent = quoteTime.dataset.asOf
-        ? 'Last quote: ' + quoteTime.dataset.asOf
-        : 'Quote unavailable';
-      return false;
-    } finally {
-      window.clearTimeout(timeout);
-    }
-  }
-
-  async function loadMarket() {
-    if (pending || document.hidden) return;
-    pending = true;
-    lastLoad = Date.now();
-    refresh.disabled = true;
-    marketStatus.textContent = 'Refreshing market quotes...';
-    const result = await Promise.all(tiles.map(loadQuote));
-    marketStatus.textContent = result.every(Boolean) ? '' : 'Some quotes could not be refreshed.';
-    refresh.disabled = false;
-    pending = false;
-  }
-
-  function syncMarket() {
-    window.clearInterval(timer);
-    if (!visible || document.hidden) return;
-    if (Date.now() - lastLoad >= POLL_INTERVAL) loadMarket();
-    timer = window.setInterval(loadMarket, POLL_INTERVAL);
-  }
-  refresh.hidden = false;
-  refresh.addEventListener('click', loadMarket);
-  document.addEventListener('visibilitychange', syncMarket);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      syncMarket();
-    }, { rootMargin: '0px 0px 180px 0px' }).observe(market);
-  } else {
-    window.addEventListener('load', () => loadMarket(), { once: true });
-  }
 })();
