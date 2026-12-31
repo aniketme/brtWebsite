@@ -151,29 +151,16 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
 .btn-ghost{color:rgba(250,246,240,0.65);font-size:0.76rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);display:flex;align-items:center;gap:0.5rem;background:none;border:none;transition:color 0.3s}
 .btn-ghost:hover{color:#faf6f0}
 .btn-primary,.btn-ghost,.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
+.hero-film{width:44px;height:44px;display:grid;place-items:center;border:1px solid #fff8;border-radius:4px;background:#130c07;color:#fff;cursor:pointer}
+.hero-film svg,.contact-link svg,.market-refresh svg{width:20px;height:20px}
+.hero-film[aria-pressed="false"] .film-pause,.hero-film[aria-pressed="true"] .film-play{display:none}
 [hidden]{display:none!important}
 
 /* SERVICE STRIP */
-.service-strip{display:flex;background:var(--rust);color:#fff6e8}
-.strip-window{min-width:0;flex:1}
-.strip-track{display:flex}
-.service-strip ul{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;flex:1 1 auto;min-width:0;list-style:none}
+.service-strip{background:var(--rust);color:#fff6e8;overflow-x:auto;scrollbar-width:thin}
+.service-strip ul{display:flex;justify-content:space-between;align-items:center;width:max-content;min-width:100%;list-style:none}
 .service-strip li{display:flex;align-items:center;gap:1.15rem;padding:.55rem 1.15rem;font-size:.7rem;font-weight:650;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}
-.service-strip li::after{content:"";width:5px;height:5px;transform:rotate(45deg);background:#f5c5a0}
-.strip-toggle{flex:0 0 44px;min-height:44px;display:grid;place-items:center;color:#fff6e8;background:#ffffff12;border:0;border-inline-start:1px solid #ffffff40;cursor:pointer}
-.strip-toggle svg{width:16px;height:16px}
-.strip-toggle[aria-pressed="false"] .strip-resume,.strip-toggle[aria-pressed="true"] .strip-pause{display:none}
-.strip-toggle:focus-visible{outline-color:#fff6e8;outline-offset:-4px}
-.service-strip [aria-hidden="true"].strip-copy{display:none}
-@media(prefers-reduced-motion:no-preference){
-  .strip-enhanced .strip-window{overflow:hidden}
-  .strip-enhanced .strip-track{width:max-content;min-width:200%;animation:strip-loop 38s linear infinite;animation-play-state:paused}
-  .strip-enhanced .strip-track ul{flex:1 0 auto;flex-wrap:nowrap}
-  .strip-enhanced [aria-hidden="true"].strip-copy{display:flex}
-  .strip-enhanced.strip-in-view:not(.strip-paused) .strip-track{animation-play-state:running}
-}
-@media(prefers-reduced-motion:reduce){.service-strip .strip-toggle{display:none}}
-@keyframes strip-loop{to{transform:translateX(-50%)}}
+.service-strip li:not(:last-child)::after{content:"";width:5px;height:5px;transform:rotate(45deg);background:#f5c5a0}
 
 /* STATS */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:0.5px solid var(--line)}
@@ -362,11 +349,14 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
 
 /* FOOTER */
 .site-footer{border-top:1px solid var(--line);background:var(--bg);padding:1.4rem max(2.25rem,env(safe-area-inset-right)) max(1.4rem,env(safe-area-inset-bottom)) max(2.25rem,env(safe-area-inset-left))}
-.footer-main{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem 1.5rem;align-items:center}
+.footer-main{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem 1.5rem;align-items:center}
 .footer-logo{font-family:var(--display);font-size:1rem;color:#645645}
 .footer-copy{font-size:.72rem;color:#645645;letter-spacing:.03em}
-.social-links{display:flex;gap:.25rem 1.2rem;flex-wrap:wrap;list-style:none}
-.social-links a,.social-links span{display:inline-flex;align-items:center;min-height:44px;font-size:.72rem;color:#645645;text-decoration:none}
+.footer-links,.social-links{display:flex;gap:.25rem 1.2rem;flex-wrap:wrap;list-style:none}
+.footer-links{justify-content:flex-end}
+.footer-links a,.social-links a,.social-links span{display:inline-flex;align-items:center;min-height:44px;font-size:.72rem;color:#645645;text-decoration:none}
+.footer-links a{text-transform:uppercase;letter-spacing:.07em}
+.footer-links a:hover{color:var(--rust)}
 .footer-social{display:flex;justify-content:flex-end;align-items:center;gap:0 1rem;flex-wrap:wrap}
 .social-heading{font-size:.73rem;font-weight:650;color:#645645}
 .social-links span{color:var(--muted);text-decoration:none}
@@ -380,11 +370,17 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
 .market-heading h2{font:400 2.8rem/1.1 var(--display)}
 .market-kicker{display:block;margin-bottom:.45rem;color:var(--rust);font-size:.73rem;font-weight:650;text-transform:uppercase;letter-spacing:.1em}
 .market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:1px;border:1px solid #ded3c2;background:#ded3c2;list-style:none}
-.quote{min-width:0;padding:1.15rem;background:var(--bg)}
+.quote{min-width:0;padding:1.15rem;background:var(--bg);display:grid;grid-template-rows:auto auto 1fr auto}
 .quote h3{margin-bottom:.35rem;font-size:1rem;font-weight:650}
-.quote-type{font-size:.82rem;line-height:1.5;color:#645645}
-.market-link{display:inline-flex;align-items:center;gap:.55rem;min-height:44px;padding:.45rem .8rem;color:var(--rust);font-size:.83rem;font-weight:600;background:var(--bg);border:1px solid #cdbcaa;border-radius:4px;text-decoration:none}
-.market-link:hover{text-decoration:underline}
+.quote-type,.market-note,.quote-time{font-size:.82rem;line-height:1.5;color:#645645}
+.quote-value{display:block;margin-top:.55rem;font-size:1.35rem;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.quote-time{display:block;min-height:2.6em}
+.quote a,.market-note a{color:var(--rust);text-underline-offset:.15em}
+.market-note{margin-top:.8rem}
+.market-refresh{flex:0 0 44px;height:44px;display:grid;place-items:center;color:var(--rust);background:var(--bg);border:1px solid #cdbcaa;border-radius:4px;cursor:pointer}
+.market-refresh:disabled{cursor:wait;opacity:.55}
+.quote-source{display:inline-flex;align-items:center;min-height:44px}
+.market-status:not(:empty){margin-top:.6rem}
 .rwy-card .service-icon{display:block;color:var(--rust);margin-bottom:.7rem}
 .rwy-card{min-width:0}
 .contact-modal{padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left))}
@@ -402,7 +398,6 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
   .hero-title{font-size:3.6rem}
   .hero-eyebrow{font-size:0.6rem;letter-spacing:0.12em;padding:0.64rem 0.78rem;gap:0.55rem}
   .market{padding-inline:max(1.2rem,env(safe-area-inset-right)) max(1.2rem,env(safe-area-inset-left))}
-  .market-heading{flex-wrap:wrap}
   .market-heading h2{font-size:2.15rem}
   .stats{grid-template-columns:1fr 1fr}
   .stat{padding:1.5rem 1.2rem;border-right:none;border-bottom:0.5px solid var(--line)}
@@ -420,7 +415,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
   .contact{padding:5rem 1.5rem}
   .contact-details{flex-direction:column;gap:1.5rem;align-items:flex-start;text-align:left}
   .site-footer{text-align:center;padding-inline:1.25rem}
-  .footer-main,.footer-social,.social-links{justify-content:center}
+  .footer-main{grid-template-columns:1fr}
+  .footer-links,.footer-social,.social-links{justify-content:center}
   .contact-modal-box{padding:2rem 1rem;max-height:calc(100dvh - 2rem)}
 }
 @media(max-width:480px){
@@ -496,34 +492,30 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
     <p class="hero-eyebrow">Est. 1981 · Howrah, West Bengal</p>
     <h1 class="hero-title"><span>We dismantle</span> <span><em>the old</em> to fuel</span> <span>the new.</span></h1>
     <p class="hero-tagline">Built on steel, driven by integrity.</p>
-    <p class="hero-desc">Four decades of trusted expertise in ferrous &amp; non-ferrous trading, industrial dismantling, and asset recovery across India.</p>
+    <p class="hero-desc">B. R. Trading Company provides industrial dismantling, plant decommissioning, asset recovery and ferrous and non-ferrous scrap trading across India.</p>
     <div class="hero-actions">
       <a class="btn-primary" href="#expertise">Our Services</a>
       <a class="btn-ghost" href="#contact">Contact Us</a>
+      <button class="hero-film" id="heroFilm" type="button" hidden aria-label="Play site footage" aria-pressed="false" title="Play site footage">
+        <svg class="film-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>
+        <svg class="film-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      </button>
     </div>
   </div>
 </section>
 
-<aside class="service-strip" aria-label="Service areas">
-  <div class="strip-window">
-    <div class="strip-track" id="serviceTrack">
-      <ul>
-        <li>Industrial Dismantling</li>
-        <li>Ferrous Materials</li>
-        <li>Power Plant Decommissioning</li>
-        <li>Non-Ferrous Metals</li>
-        <li>Indian Railways Scrap</li>
-        <li>Steel Rolling Mills</li>
-        <li>Fertilizer Plants</li>
-        <li>Plant &amp; Machinery</li>
-        <li>Textile Units</li>
-      </ul>
-    </div>
-  </div>
-  <button class="strip-toggle" type="button" aria-label="Pause service strip" aria-pressed="false" aria-controls="serviceTrack" title="Pause service strip" hidden>
-    <svg class="strip-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
-    <svg class="strip-resume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m7 4 13 8-13 8z"/></svg>
-  </button>
+<aside class="service-strip" aria-label="Service areas" tabindex="0">
+  <ul>
+    <li>Industrial Dismantling</li>
+    <li>Ferrous Materials</li>
+    <li>Power Plant Decommissioning</li>
+    <li>Non-Ferrous Metals</li>
+    <li>Indian Railways Scrap</li>
+    <li>Steel Rolling Mills</li>
+    <li>Fertilizer Plants</li>
+    <li>Plant &amp; Machinery</li>
+    <li>Textile Units</li>
+  </ul>
 </aside>
 
 <!-- STATS -->
@@ -645,31 +637,46 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
     <div class="market-heading">
       <div>
         <span class="market-kicker">Market watch &middot; INR</span>
-        <h2 id="marketTitle">MCX metal prices</h2>
+        <h2 id="marketTitle">Metal market prices</h2>
       </div>
-      <a class="market-link" href="https://www.mcxindia.com/market-data/spot-market-price" target="_blank" rel="noopener noreferrer">
-        View MCX spot prices
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m9-1v6H5V5h6"/></svg>
-      </a>
+      <button class="market-refresh" id="marketRefresh" type="button" hidden aria-label="Refresh prices" title="Refresh prices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 11.6-1.6L20 12M4 12l2.4 5.6A7 7 0 0 0 18 16"/></svg>
+      </button>
     </div>
     <ul class="market-grid">
-      <li class="quote">
+      <li class="quote" data-quote="XAU" data-unit="10g">
         <h3>Gold</h3>
-        <p class="quote-type">INR per 10 g</p>
+        <p class="quote-type">Spot &middot; INR per 10 g</p>
+        <div><strong class="quote-value">&mdash;</strong><span class="quote-time"></span></div>
+        <a class="quote-source" href="https://gold-api.com/assets/gold" target="_blank" rel="noopener noreferrer">Gold API</a>
       </li>
-      <li class="quote">
+      <li class="quote" data-quote="XAG" data-unit="kg">
         <h3>Silver</h3>
-        <p class="quote-type">INR per kg</p>
+        <p class="quote-type">Spot &middot; INR per kg</p>
+        <div><strong class="quote-value">&mdash;</strong><span class="quote-time"></span></div>
+        <a class="quote-source" href="https://gold-api.com/assets/silver" target="_blank" rel="noopener noreferrer">Gold API</a>
       </li>
-      <li class="quote">
+      <li class="quote" data-quote="HG" data-unit="kg">
         <h3>Copper</h3>
-        <p class="quote-type">INR per kg</p>
+        <p class="quote-type">HG futures &middot; INR per kg</p>
+        <div><strong class="quote-value">&mdash;</strong><span class="quote-time"></span></div>
+        <a class="quote-source" href="https://metal-sentinel.com/widget/CU?currency=INR&amp;theme=light" target="_blank" rel="noopener noreferrer">View copper spot quote</a>
       </li>
       <li class="quote">
         <h3>Aluminium</h3>
-        <p class="quote-type">INR per kg</p>
+        <p class="quote-type">Monthly reference &middot; INR per kg</p>
+        <div><strong class="quote-value">&#8377;289.23</strong><span class="quote-time">November 2026 average</span></div>
+        <a class="quote-source" href="https://metal-sentinel.com/widget/AL?currency=INR&amp;theme=light" target="_blank" rel="noopener noreferrer">View live aluminium spot</a>
+      </li>
+      <li class="quote">
+        <h3>LME Copper</h3>
+        <p class="quote-type">London Metal Exchange benchmark</p>
+        <div><strong class="quote-value">&mdash;</strong><p class="quote-time">Official benchmark available from the exchange.</p></div>
+        <a class="quote-source" href="https://www.lme.com/en/Metals/Non-ferrous/LME-Copper" target="_blank" rel="noopener noreferrer">View official LME Copper</a>
       </li>
     </ul>
+    <p class="market-note market-status" id="marketStatus" role="status"></p>
+    <p class="market-note">Indicative prices only, not scrap purchase or sale offers. Aluminium is a <a href="https://www.worldbank.org/en/research/commodity-markets">World Bank Pink Sheet</a> monthly reference converted to INR at the <a href="https://frankfurter.dev/">monthly exchange rate</a>; the live spot links open Metal Sentinel.</p>
   </div>
 </section>
 
@@ -733,6 +740,13 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
   <div class="footer-main">
     <div class="footer-logo">B. R. TRADING COMPANY <sup>®</sup></div>
     <p class="footer-copy">© 2026 B. R. TRADING COMPANY <sup>®</sup>. All rights reserved.</p>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#story">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#railways">Railways</a>
+      <a href="#metal-prices">Metal Prices</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </div>
   <div class="footer-social">
     <p class="social-heading">Follow B. R. Trading</p>
