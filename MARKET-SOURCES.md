@@ -1,6 +1,0 @@
-# Market cards
-
-- Gold (XAU) and silver (XAG) use Gold API's public INR prices per troy ounce. The page converts them to INR per 10 g and INR per kg, respectively.
-- Copper (HG) uses Gold API's public INR price per pound, converted to INR per kg. HG is a futures reference, not a physical spot or LME quote. The card separately links to Metal Sentinel's copper spot quote.
-- Aluminium shows a dated monthly reference rather than an embedded live widget. The November 2026 average is USD 3,093 per metric tonne from the [World Bank Pink Sheet](https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Pink-Sheet-December-2026.pdf#page=2), catalogued under [CC BY 4.0](https://datacatalog.worldbank.org/search/dataset/0038238/commodity-prices-history-and-projections). At the [Frankfurter monthly rate](https://api.frankfurter.dev/v2/rates?base=USD&quotes=INR&from=2026-11-01&to=2026-11-30&group=month) of INR 93.51 per USD, the published value converts to INR 289.23 per kg. Update the amount and date in `index.html` when choosing a newer monthly release. The live spot quote remains available directly from Metal Sentinel.
-- LME Copper links to the exchange. An official price is not republished without a feed licensed for public website display.
